@@ -1,14 +1,24 @@
-# Study Companion
+# Study Companion (Work in Progress)
 
 This project is a simple FastAPI app for studying Physics and Linear Algebra.
 
-## Features
+## Current Features
+- FastAPI backend
+- Study session tracking
+- PDF ingestion foundation
+- Lightweight local storage
 
-- Add textbook PDFs by upload or by local file path
-- Extract text from PDFs for basic practice-question generation
-- Log daily study sessions with topic, duration, score, notes, and weak areas
-- View a lightweight dashboard with progress over the last 14 days
-- Get a daily review list using a simple spaced-repetition schedule
+
+## Planned Features
+
+- Practice-question generation
+- Dashboard analytics
+- Spaced repetition review queue
+- Progress visualization
+
+## Status
+
+Early-stage educational project under active development.
 
 ## Run it
 
@@ -31,4 +41,11 @@ This project is a simple FastAPI app for studying Physics and Linear Algebra.
 
 - Data is stored in `app/data/study_companion.db`
 - Uploaded PDFs are stored in `app/data/uploads`
-- For very large textbooks, the app reads the first 30 pages to keep things simple and fast
+-  PDF extraction currently limits processing to the first 30 pages for performance and simplicity
+
+## Architecture
+
+app/
+├── static/
+├── data/
+└── main.py
