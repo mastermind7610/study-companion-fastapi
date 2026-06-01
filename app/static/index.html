@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Companion</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">Study Orbit</p>
+        <h1>Weekly focus for Physics and Linear Algebra</h1>
+        <p class="hero-text">
+          Set a weekly target, follow the next chapter block from your books, and
+          keep review pressure visible without clutter.
+        </p>
+      </div>
+      <div class="hero-side">
+        <p class="small-label">Decision cue</p>
+        <h2 id="decisionHeadline">Loading weekly focus...</h2>
+        <p id="dailySummary" class="muted">Loading review summary...</p>
+      </div>
+    </section>
+
+    <section class="panel weekly-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-label">Weekly System</p>
+          <h2>Set the week before it sets you</h2>
+        </div>
+      </div>
+
+      <form id="weeklyForm" class="weekly-grid">
+        <article class="weekly-card">
+          <p class="small-label">Physics</p>
+          <label>
+            Weekly goal
+            <textarea id="physicsWeeklyGoal" rows="4" placeholder="Example: Finish Chapters 5-6 and review forces mistakes"></textarea>
+          </label>
+          <div class="field-row">
+            <label>
+              Target hours
+              <input id="physicsWeeklyHours" type="number" min="0" step="0.5" value="6">
+            </label>
+            <label>
+              Completion %
+              <input id="physicsWeeklyCompletion" type="number" min="0" max="100" step="5" value="0">
+            </label>
+          </div>
+          <p id="physicsWeeklyStatus" class="helper-text">0 of 360 target minutes reached</p>
+        </article>
+
+        <article class="weekly-card">
+          <p class="small-label">Linear Algebra</p>
+          <label>
+            Weekly goal
+            <textarea id="linearWeeklyGoal" rows="4" placeholder="Example: Finish eigenvalue sections and add review cards for weak proofs"></textarea>
+          </label>
+          <div class="field-row">
+            <label>
+              Target hours
+              <input id="linearWeeklyHours" type="number" min="0" step="0.5" value="6">
+            </label>
+            <label>
+              Completion %
+              <input id="linearWeeklyCompletion" type="number" min="0" max="100" step="5" value="0">
+            </label>
+          </div>
+          <p id="linearWeeklyStatus" class="helper-text">0 of 360 target minutes reached</p>
+        </article>
+
+        <button type="submit" class="primary-wide">Save weekly plan</button>
+      </form>
+    </section>
+
+    <section class="metric-grid">
+      <article class="metric-card peach">
+        <p class="small-label">Minutes This Week</p>
+        <h3 id="minutesThisWeek">0 min</h3>
+        <p id="sessionCountText" class="muted">0 sessions logged</p>
+      </article>
+
+      <article class="metric-card blue">
+        <p class="small-label">Physics This Week</p>
+        <h3 id="physicsThisWeek">0 min</h3>
+        <p id="physicsProgressText" class="muted">0% of target reached</p>
+      </article>
+
+      <article class="metric-card cream">
+        <p class="small-label">Linear Algebra This Week</p>
+        <h3 id="linearThisWeek">0 min</h3>
+        <p id="linearProgressText" class="muted">0% of target reached</p>
+      </article>
+
+      <article class="metric-card lilac">
+        <p class="small-label">Decision Cue</p>
+        <h3 id="decisionCardTitle">Loading...</h3>
+        <p id="decisionCardText" class="muted">Calculating where the next block should go.</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Today</p>
+            <h2>Suggested study blocks</h2>
+          </div>
+          <button id="refreshScheduleButton" type="button" class="ghost-button">Refresh</button>
+        </div>
+        <div id="todayPlan" class="plan-list"></div>
+      </article>
+
+      <article class="panel timer-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Focus Mode</p>
+            <h2>Pomodoro timer</h2>
+          </div>
+          <span class="phase-pill" id="timerPhase">Ready</span>
+        </div>
+
+        <div class="selected-block" id="selectedBlockCard">
+          <p class="muted">Choose a study block from the plan.</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset active" data-focus="25" data-break="5">25 / 5</button>
+          <button type="button" class="preset" data-focus="45" data-break="10">45 / 10</button>
+          <button type="button" class="preset" data-focus="60" data-break="15">60 / 15</button>
+        </div>
+
+        <div class="field-row">
+          <label>
+            Focus min
+            <input id="focusMinutes" type="number" min="5" max="180" value="25">
+          </label>
+          <label>
+            Break min
+            <input id="breakMinutes" type="number" min="1" max="60" value="5">
+          </label>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <p class="helper-text" id="timerStatus">Choose a chapter block to begin.</p>
+
+        <div class="timer-actions">
+          <button id="startTimerButton" type="button">Start focus</button>
+          <button id="finishEarlyButton" type="button" class="secondary-button">Finish early</button>
+          <button id="resetTimerButton" type="button" class="ghost-button">Reset</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid lower">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Review System</p>
+            <h2>What to revisit</h2>
+          </div>
+          <strong id="dueReviewCount">0</strong>
+        </div>
+        <div id="reviewList" class="stack"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Recent Work</p>
+            <h2>Latest study sessions</h2>
+          </div>
+        </div>
+        <div id="recentSessions" class="stack"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-label">Practice</p>
+          <h2>Quick quiz</h2>
+        </div>
+        <button id="generateQuizButton" type="button" class="ghost-button">Generate quiz for selected block</button>
+      </div>
+      <div id="questionList" class="stack">
+        <p class="muted">Choose a study block and generate a quiz when you want one.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="reflectionModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reflectionTitle">
+      <div class="panel-head">
+        <div>
+          <p class="panel-label">Post-Block Reflection</p>
+          <h2 id="reflectionTitle">How did that block go?</h2>
+        </div>
+      </div>
+      <form id="reflectionForm" class="stack">
+        <select id="reflectionType" required>
+          <option value="">Session type</option>
+          <option value="learning">Learning</option>
+          <option value="problems">Problems</option>
+          <option value="review">Review</option>
+          <option value="drill">Drill</option>
+        </select>
+        <input id="reflectionScore" type="number" min="0" max="100" value="70" placeholder="Understanding score out of 100" required>
+        <textarea id="reflectionLearned" rows="3" placeholder="What clicked?"></textarea>
+        <input id="reflectionStruggles" type="text" placeholder="Struggle tags, comma separated">
+        <textarea id="reflectionNotes" rows="3" placeholder="Short notes or reminders"></textarea>
+        <label class="checkbox-row">
+          <input id="reflectionReview" type="checkbox">
+          <span>Add struggle tags to review</span>
+        </label>
+        <div class="timer-actions">
+          <button type="submit">Save block</button>
+          <button type="button" id="skipReflectionButton" class="ghost-button">Skip</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
